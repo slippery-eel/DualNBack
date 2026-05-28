@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual N-Back</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Dual N-Back</h1>
+      <div class="n-control">
+        <label for="n-select">N =</label>
+        <select id="n-select">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </header>
+
+    <div id="grid">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell-empty"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <div id="buttons">
+      <button id="btn-visual" class="response-btn" disabled>
+        <span class="btn-icon">👁️</span>
+        <span class="key-hint">A</span>
+        Position
+      </button>
+      <button id="btn-audio" class="response-btn" disabled>
+        <span class="btn-icon">👂</span>
+        <span class="key-hint">L</span>
+        Letter
+      </button>
+    </div>
+
+    <div id="trial-info">
+      <span id="trial-counter">Trial — / —</span>
+    </div>
+
+    <div id="scoreboard">
+      <div class="score-col">
+        <div class="score-label">Position</div>
+        <div class="score-row">
+          <span id="vis-hits">0H</span>
+          <span id="vis-misses">0M</span>
+          <span id="vis-fa">0FA</span>
+        </div>
+      </div>
+      <div class="score-divider"></div>
+      <div class="score-col">
+        <div class="score-label">Letter</div>
+        <div class="score-row">
+          <span id="aud-hits">0H</span>
+          <span id="aud-misses">0M</span>
+          <span id="aud-fa">0FA</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-start">Start</button>
+    </div>
+
+    <div id="results" class="hidden">
+      <h2>Session Complete</h2>
+      <button id="btn-restart">Restart</button>
+      <table id="results-table">
+        <thead>
+          <tr><th></th><th>Hits</th><th>Misses</th><th>False Alarms</th><th>Accuracy</th></tr>
+        </thead>
+        <tbody>
+          <tr id="results-visual"><td>Position</td><td></td><td></td><td></td><td></td></tr>
+          <tr id="results-audio"><td>Letter</td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div id="trial-log"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
